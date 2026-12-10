@@ -16,40 +16,49 @@ public abstract class Hittegods {
     }
 
     public void setId(int id) {
-        if (id <= 0) {
-            throw new IllegalArgumentException("ID måste vara större än 0");
+        if (id > 0) {
+            this.id =id;
+        } else {
+            System.out.println("Ogiltigt ID: måste vara större än 0. Sätter till 1.");
+            this.id = 1;
         }
-        this.id = id;
     }
 
     public void setTitel(String titel) {
-        if (titel == null || titel.isBlank()) {
-            throw new IllegalArgumentException("Titel får inte vara tom.");
+        if (titel != null && !titel.isBlank()) {
+            this.titel = titel.trim();
+        } else {
+            System.out.println("Ogiltig titel: får inte vara tom. Sätter till Okänd titel.");
+            this.titel = "Okänd titel";
         }
-        this.titel = titel.trim();
     }
 
     public void setBeskrivning(String beskrivning) {
-        if (beskrivning ==null || beskrivning.isBlank()) {
-            throw new IllegalArgumentException("Beskrivning får inte vara tom.");
-        }
-        this.beskrivning = beskrivning.trim();
+      if (beskrivning != null && !beskrivning.isBlank()) {
+          this.beskrivning = beskrivning.trim();
+      } else {
+          System.out.println("Ingen beskrivning angiven: sätter till Ingen beskrivning.");
+          this.beskrivning = "Ingen beskrivning";
+      }
     }
 
     public void setHittadPlats(String hittadPlats) {
-        if (hittadPlats == null || hittadPlats.isBlank()) {
-            throw new IllegalArgumentException("Upphittad plats får inte vara tom.");
+        if (hittadPlats != null && !hittadPlats.isBlank()) {
+            this.hittadPlats = hittadPlats.trim();
+        } else {
+            System.out.println("Ogiltig plats: får inte vara tom. Sätter till Okänd plats.");
+            this.hittadPlats = "Okänd plats";
         }
-        this.hittadPlats = hittadPlats.trim();
     }
 
     public void setHittadDatum(int hittadDatum) {
-        if (hittadDatum <= 0) {
-            throw new IllegalArgumentException("Datum måste vara större än 0.");
+        if (hittadDatum > 0) {
+            this.hittadDatum = hittadDatum;
+        } else {
+            System.out.println("Ogiltigt datum: måste vara större än 0. Sätter till 0.");
+            this.hittadDatum = 0;
         }
-        this.hittadDatum = hittadDatum;
     }
-
 
     public int getId() {
         return id;
