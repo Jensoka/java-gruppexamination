@@ -5,13 +5,14 @@ public class HittegodsRegister {
     List<Hittegods> listan = new ArrayList<>();
 
     public HittegodsRegister() {
-        listan.add(new Elektronik(101, "iPhone 15", "Svart mobil", "Centralstationen", 20261201, "Apple"));
-        listan.add(new Klader(102, "Vinterjacka", "Mörkblå jacka", "Buss 4", 20261203, "L"));
-        listan.add(new Elektronik(103, "Hörlurar", "Trådlösa Sony-lurar", "T-Centralen", 20261205, "Sony"));
-        listan.add(new Klader(104, "Halsduk", "Grå ullhalsduk", "Slussen", 20261208, "One Size"));
-        listan.add(new Vardesak(105, "Nyckelknippa", "Tre hemnycklar med blå nyckelring", "Odenplan", 20261211));
+            listan.add(new Elektronik(101, "iPhone 15", "Svart mobil med sprucket skärmskydd", "Centralstationen", 20261201, "Mobiltelefon", "Apple"));
+            listan.add(new Klader(102, "Vinterjacka", "Varm dunjacka med huva", "Buss 4", 20261203, "L", "Mörkblå"));
+            listan.add(new Elektronik(103, "WH-1000XM5", "Trådlösa over-ear-lurar i fodral", "T-Centralen", 20261205, "Hörlurar", "Sony"));
+            listan.add(new Klader(104, "Stickad halsduk", "Mjuk ullhalsduk", "Slussen", 20261208, "One Size", "Grå"));
+            listan.add(new Vardesak(105, "Nyckelknippa", "Tre hemnycklar med blå nyckelring", "Odenplan", 20261211));
+        }
 
-    }
+
 
     public void visaAlla() {
         for (Hittegods h : listan) {
