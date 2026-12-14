@@ -9,7 +9,7 @@ public class HittegodsRegister {
         listan.add(new Klader(102, "Vinterjacka", "Mörkblå jacka", "Buss 4", 20261203, "L"));
         listan.add(new Elektronik(103, "Hörlurar", "Trådlösa Sony-lurar", "T-Centralen", 20261205, "Sony"));
         listan.add(new Klader(104, "Halsduk", "Grå ullhalsduk", "Slussen", 20261208, "One Size"));
-        listan.add(new Vardesak(105, "Nyckelknippa", "Tre hemnycklar med blå nyckelring", "Odenplan", 20261211, "Nycklar"));
+        listan.add(new Vardesak(105, "Nyckelknippa", "Tre hemnycklar med blå nyckelring", "Odenplan", 20261211));
 
     }
 
