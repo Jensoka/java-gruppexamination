@@ -17,10 +17,12 @@ public abstract class Hittegods {
 
     public void setId(int id) {
         if (id > 0) {
-            this.id =id;
+            this.id = id;
+        } else if (this.id > 0) {
+            System.out.println("Ogiltigt ID: behåller befintligt ID (" + this.id + ").");
         } else {
-            System.out.println("Ogiltigt ID: måste vara större än 0. Sätter till 1.");
-            this.id = 1;
+            System.out.println("Ogiltigt ID: sätter standard-ID till 0.");
+            this.id = 0;
         }
     }
 
@@ -50,13 +52,19 @@ public abstract class Hittegods {
             this.hittadPlats = "Okänd plats";
         }
     }
-
     public void setHittadDatum(int hittadDatum) {
-        if (hittadDatum > 0) {
+        int manad = (hittadDatum / 100) % 100;
+        int dag = hittadDatum % 100;
+
+        if (hittadDatum >= 20000101 && hittadDatum <= 20991231
+                && manad >= 1 && manad <= 12
+                && dag >= 1 && dag <= 31) {
             this.hittadDatum = hittadDatum;
         } else {
-            System.out.println("Ogiltigt datum: måste vara större än 0. Sätter till 0.");
-            this.hittadDatum = 0;
+            System.out.println("Ogiltigt datum: ange 8 siffror som ÅÅÅÅMMDD.");
+            if (this.hittadDatum <= 0) {
+                this.hittadDatum = 0;
+            }
         }
     }
 
