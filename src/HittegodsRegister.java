@@ -41,6 +41,45 @@ public class HittegodsRegister {
     }
 
 
+    // 1. Lägga till (kombinera med validering från krav 3)
+    public boolean laggTill(Hittegods item) {
+        if (item == null) {
+            return false;
+        }
+        listan.add(item);
+        return true;
+    }
 
+    // 2. Hitta objekt via ID eller index (bra hjälpmetod för ändra/ta bort)
+    public Hittegods hittaMedId(int id) {
+        for (Hittegods item : listan) {
+            if (item.getId() == id) {
+                return item;
+            }
+        }
+        return null;
+    }
 
+    // 3. Ändra uppgifter på ett befintligt objekt
+    public boolean uppdateraPlats(int id, String nyPlats) {
+        Hittegods item = hittaMedId(id);
+        if (item == null || nyPlats == null || nyPlats.isBlank()) {
+            return false;
+        }
+        item.setHittadPlats(nyPlats);
+        return true;
+    }
+
+    // 4. Ta bort ett objekt från listan
+    public boolean taBortMedId(int id) {
+        Hittegods item = hittaMedId(id);
+        if (item == null) {
+            return false;
+        }
+        return listan.remove(item);
+    }
+
+    public List<Hittegods> getAlla() {
+        return listan;
+    }
 }

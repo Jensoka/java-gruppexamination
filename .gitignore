@@ -3,4 +3,4 @@
 *.iml
 
 # Kompilerat
-out/
+out/*.class
