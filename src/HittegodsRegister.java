@@ -21,36 +21,18 @@ public class HittegodsRegister {
         }
     }
 
-    public void sok(String sokord) {
-        System.out.println("Sök: " + sokord);
-        int antal = 0;
-
-        for (Hittegods h : listan) {
-            if (h.getTitel().toLowerCase().contains(sokord.toLowerCase()) ||
-                    h.getBeskrivning().toLowerCase().contains(sokord.toLowerCase()) ||
-                    h.gethittadPlats().toLowerCase().contains(sokord.toLowerCase())) {
-
-                System.out.println(h.beskrivningDetaljer());
-                antal++;
-            }
-        }
-
-        if (antal == 0) {
-            System.out.println("Ingen träff");
-        }
-    }
-
-
-    // 1. Lägga till (kombinera med validering från krav 3)
     public boolean laggTill(Hittegods item) {
         if (item == null) {
+            return false;
+        }
+
+        if (hittaMedId(item.getId()) != null) {
             return false;
         }
         listan.add(item);
         return true;
     }
 
-    // 2. Hitta objekt via ID eller index (bra hjälpmetod för ändra/ta bort)
     public Hittegods hittaMedId(int id) {
         for (Hittegods item : listan) {
             if (item.getId() == id) {
@@ -60,7 +42,20 @@ public class HittegodsRegister {
         return null;
     }
 
-    // 3. Ändra uppgifter på ett befintligt objekt
+    public List<Hittegods> sok(String text) {
+        List<Hittegods> traffar = new ArrayList<>();
+        if (text == null || text.isBlank()) {
+            return traffar;
+        }
+        String litenText = text.toLowerCase();
+        for (Hittegods item : listan) {
+            if (item.beskrivningDetaljer().toLowerCase().contains(litenText)) {
+                traffar.add(item);
+            }
+        }
+        return traffar;
+    }
+
     public boolean uppdateraPlats(int id, String nyPlats) {
         Hittegods item = hittaMedId(id);
         if (item == null || nyPlats == null || nyPlats.isBlank()) {
@@ -70,7 +65,7 @@ public class HittegodsRegister {
         return true;
     }
 
-    // 4. Ta bort ett objekt från listan
+    // Krav 7: ta bort
     public boolean taBortMedId(int id) {
         Hittegods item = hittaMedId(id);
         if (item == null) {
@@ -80,6 +75,6 @@ public class HittegodsRegister {
     }
 
     public List<Hittegods> getAlla() {
-        return listan;
+        return new ArrayList<>(listan);
     }
 }
